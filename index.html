@@ -168,6 +168,8 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
 .tlab { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
 .tlab output { font-family: var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
 .sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.pbox { font-family: var(--f-mono); font-size: 0.86rem; line-height: 1.6; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 14px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 68ch; }
+.demo .pbox { max-width: none; }
 
 /* Kutular */
 .callout { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; margin: 20px 0; max-width: 68ch; }
@@ -299,7 +301,7 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
         <a class="mcard" href="#modul-2">
           <div class="top"><span class="mn">Modül 2</span><span class="st" data-mod="2"></span></div>
           <h3>Verimli kullanım</h3>
-          <p>İyi talimat yazma, adım adım düşündürme, sonucu doğrulama, uzun belge ve veriyle çalışma.</p>
+          <p>İyi talimat yazma, adım adım düşündürme, kendine denetletme, sonucu doğrulama, uzun belge ve veriyle çalışma. Talimat oluşturucu demosu ve alıştırma dahil. Yaklaşık 20 dakika.</p>
         </a>
         <a class="mcard" href="#modul-3">
           <div class="top"><span class="mn">Modül 3</span><span class="st" data-mod="3"></span></div>
@@ -558,7 +560,7 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
           <li>Hassas veri paylaşımında dikkatli ol, kritik çıktıları doğrula.</li>
         </ul>
         <div class="actions">
-          <button class="btn" id="done-btn" type="button">Modül 1'i tamamlandı işaretle</button>
+          <button class="btn" data-done="1" type="button">Modül 1'i tamamlandı işaretle</button>
           <a class="btn ghost" href="#modul-2">Sonraki: Modül 2</a>
         </div>
       </div>
@@ -566,20 +568,163 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
 
     <!-- MODÜL 2 -->
     <section data-view="modul-2" hidden>
-      <p class="eyebrow">Modül 2</p>
+      <p class="eyebrow">Modül 2 · yaklaşık 20 dakika</p>
       <h1>Verimli kullanım</h1>
-      <p class="lead">Aynı model, farklı talimatla çok farklı sonuç verir. Bu modül iyi talimat yazmayı ve sonucu güvenle kullanmayı anlatacak.</p>
-      <span class="soon-pill">Hazırlanıyor</span>
-      <div class="callout"><b class="k">Önkoşul</b><p>Modül 1'deki token, context window ve halüsinasyon fikirleri bu modülün dayanağıdır.</p></div>
-      <h3 style="margin: 24px 0 8px">Bu modülde olacaklar</h3>
-      <ul class="pts">
-        <li><b>İyi talimat yazma:</b> bağlam, hedef, format ve örnek verme.</li>
-        <li><b>Adım adım düşündürme</b> ve çıktıyı modele kendine denetletme.</li>
-        <li><b>Sonucu doğrulama:</b> kaynak isteme, çapraz kontrol, modelin nerede güvenilmez olduğunu bilme.</li>
-        <li><b>Uzun belge ve veriyle çalışma:</b> özetleme, analiz, context'i verimli kullanma.</li>
-        <li>Bir alıştırma ve özet.</li>
-      </ul>
-      <div class="pager"><a class="btn ghost" href="#modul-1">Önceki: Modül 1</a><a class="btn ghost" href="#modul-3">Sonraki: Modül 3</a></div>
+      <p class="lead">Aynı model, farklı talimatla çok farklı sonuç verir. Bu modül net talimat yazmayı, modele düşünme ve kontrol payı bırakmayı ve sonucu riskine göre doğrulamayı anlatır.</p>
+      <div class="callout">
+        <b class="k">Bu modülün sonunda</b>
+        <p>Bağlam, hedef, format ve örnekle net talimat yazabilir, zor işlerde modele ara adımlar yaptırabilir, çıktıyı işin riskine göre doğrulayabilir ve uzun belge ya da veriyle çalışırken context'i verimli kullanabilirsin. Modül 1'deki token, context window ve halüsinasyon fikirleri bu modülün dayanağıdır.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">1</span><h2>İyi talimat yazma</h2></div>
+        <p>Model senin aklını okuyamaz, yalnızca yazdığını görür. Boşluk bıraktığın yerde en akla yatkın devamı seçer (Modül 1). İyi talimat bu boşlukları kapatır. İşi, projeye yeni katılmış zeki ama durumu bilmeyen bir meslektaşa devrediyormuş gibi yaz.</p>
+        <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+          <div class="card">
+            <h3>Bağlam</h3>
+            <p>Kimsin, durum ne, elindeki bilgi ne? Okur kim?</p>
+            <p class="one">Eksikse model varsayım yapar.</p>
+          </div>
+          <div class="card">
+            <h3>Hedef</h3>
+            <p>Çıktı ne işe yarayacak, iyi sonuç neye benzer?</p>
+            <p class="one">"E-posta yaz" yerine "müşteriyi sakinleştiren yanıt yaz".</p>
+          </div>
+          <div class="card">
+            <h3>Format</h3>
+            <p>Uzunluk, yapı, dil, ton. Liste mi, tablo mu, düz metin mi?</p>
+            <p class="one">Sayıyla ver: "en fazla 120 kelime".</p>
+          </div>
+          <div class="card">
+            <h3>Örnek</h3>
+            <p>İstediğin çıktıdan bir ila üç örnek. Buna few-shot denir.</p>
+            <p class="one">Örnek, uzun bir tarif etmekten genellikle daha net yol gösterir.</p>
+          </div>
+        </div>
+
+        <div class="demo">
+          <div class="demo-h"><span class="tag">Dene</span><h3>Talimatı parça parça güçlendir</h3></div>
+          <p class="note" style="margin-top:0">Temel talimat yalnızca "Bir e-posta yaz." Öğeleri işaretledikçe talimatın nasıl şekillendiğine bak.</p>
+          <div id="pb-list"></div>
+          <pre class="pbox" id="pb-out" aria-live="polite"></pre>
+          <p class="meta"><span id="pb-count">0</span> / 5 öğe · <span id="pb-words">0</span> kelime</p>
+          <p class="note">Her öğe, modelin tahmin etmek zorunda kaldığı bir boşluğu kapatır. Ama her şeyi doldurmak şart değil: kısa ve basit bir iş için kısa talimat yeterlidir. Gereken bilgiyi ver, gereksizi çıkar.</p>
+        </div>
+
+        <p><b>Küçük kurallar</b></p>
+        <ul class="pts">
+          <li><b>Ne yapılacağını söyle, ne yapılmayacağını değil.</b> "Uzun yazma" yerine "en fazla 120 kelime".</li>
+          <li><b>Girdiyi talimattan ayır.</b> Belge, e-posta ya da veriyi tırnak ya da &lt;belge&gt;...&lt;/belge&gt; gibi etiketlerle sar. Model neyin talimat neyin içerik olduğunu karıştırmaz. İçerikteki gizli talimatlara karşı da bir ilk önlemdir (Modül 4).</li>
+          <li><b>Tek istekte tek iş.</b> Büyük işi parçala, her adımın çıktısını bir sonrakine ver.</li>
+          <li><b>Bilmemeye izin ver.</b> "Emin olmadığın yerde tahmin etme, eksik bilgiyi sor ya da işaretle." Halüsinasyon riskini azaltır.</li>
+          <li><b>İlk cevap taslaktır.</b> Neyi beğenmediğini somut söyle: "daha kısa, daha resmi, ikinci paragrafı çıkar".</li>
+        </ul>
+        <div class="callout">
+          <b class="k">Sürekli kullandığın talimatlar</b>
+          <p>Aynı rol, ton ya da kuralları her konuşmada tekrar yazma. Kullandığın aracın sistem talimatı, proje ya da özel talimat ayarına koy.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">2</span><h2>Adım adım düşündürme ve kendine denetletme</h2></div>
+        <p>Mantık, hesap ve çok kriterli karar gibi zor işlerde model cevabı doğrudan yazmak yerine önce ara adımları yazarsa genellikle daha iyi sonuç verir. Model her token'ı önceki token'lara bakarak üretir (Modül 1). Yazılan ara adımlar, sonraki adımlar için kullanılabilir bir çalışma alanı olur.</p>
+        <ul class="pts">
+          <li><b>Normal modellerde</b> açıkça iste: "Önce adım adım ilerle, sonra son cevabı ver." Ya da: "Önce kriterleri listele, sonra seçenekleri tek tek karşılaştır."</li>
+          <li><b>Akıl yürütme modelleri</b> cevaptan önce zaten uzun bir iç süreç yürütür. Onlara adımları tarif etmek yerine hedefi ve kriterleri net ver. Basit işlerde bu modeller gereksiz yavaş ve pahalı kalabilir.</li>
+          <li><b>Gösterilen gerekçeye temkinli yaklaş.</b> Modelin yazdığı açıklama, gerçek iç işleminin birebir kaydı olmayabilir. Gerekçeyi kontrol edilecek bir ipucu say, sonucun kanıtı sayma.</li>
+        </ul>
+
+        <h3 style="margin: 24px 0 8px">Kendine denetletme</h3>
+        <p>Kalıp üç adımdır: <b>üret, eleştir, düzelt</b>. Eleştiri adımına açık kriterler ver:</p>
+        <pre class="pbox">Yukarıdaki taslağı şu kriterlere göre denetle:
+1. Her sayı ve tarih, verdiğim metinde var mı?
+2. Ton resmi mi?
+3. 120 kelimeyi aşıyor mu?
+Her kriter için geçti ya da kaldı yaz. Kalanları düzelt ve son halini ver.</pre>
+        <div class="callout warn">
+          <b class="k">Sınırı</b>
+          <p>Model kendi hatasını çoğu zaman göremez, aynı yanlış varsayımı tekrar eder. Güçlendirmek için açık kriter ver, denetimi yeni bir konuşmada ya da başka bir modelle yaptır, hata bulma rolü ver ("itiraz eden bir editör gibi oku"). Yine de kendine denetletme, doğrulamanın yerine geçmez.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">3</span><h2>Sonucu doğrulama</h2></div>
+        <p>Modül 1'den hatırla: model akla yatkın olanı üretir, doğru olanı değil. Her çıktıyı aynı titizlikle kontrol etmen gerekmez. Kontrol düzeyini, yanlış olmasının maliyetine göre seç.</p>
+        <dl style="margin:0 0 20px">
+          <div class="set"><dt>Taslak, fikir, genel bilgi</dt><dd>Genellikle güvenilir.<small>Kullanım amacına göre göz at, kritik bir iddia varsa kontrol et.</small></dd></div>
+          <div class="set"><dt>Sayı, tarih, isim, istatistik</dt><dd>Kaynakla kontrol et.<small>Kesin ayrıntılar halüsinasyonun en sık görüldüğü yerdir.</small></dd></div>
+          <div class="set"><dt>Kaynak, alıntı, link, sayfa no</dt><dd>Uydurulmuş olabilir.<small>Linki aç, alıntıyı kaynakta ara. Bulamazsan yok say.</small></dd></div>
+          <div class="set"><dt>Hesap ve veri analizi</dt><dd>Hesabı koda ya da tabloya yaptır.<small>Model büyük toplam ve ortalamalarda hata yapabilir. Ara adımları ve sonucu kontrol et.</small></dd></div>
+          <div class="set"><dt>Güncel bilgi, fiyat, mevzuat</dt><dd>Arama açık olsun, resmi kaynakla doğrula.<small>Model bilgi kesim tarihinden sonrasını bilmez (Modül 1).</small></dd></div>
+          <div class="set"><dt>Kod</dt><dd>Çalıştır ve test et.<small>Kodun hatasız derlenmesi doğru çalıştığını göstermez.</small></dd></div>
+          <div class="set"><dt>Hukuk, sağlık, finans, güvenlik</dt><dd>Karar değil, ön bilgi.<small>Uzmanla doğrula. Bu alanlarda model çıktısı tek başına dayanak olmaz.</small></dd></div>
+        </dl>
+
+        <p><b>Doğrulama teknikleri</b></p>
+        <ul class="pts">
+          <li><b>Belgeye dayandır.</b> "Yalnızca verdiğim metne dayan ve cevabı ilgili cümleyi alıntılayarak ver." Modelin kendi hafızasından uydurmasını azaltır. Buna dayandırma (grounding) denir.</li>
+          <li><b>Kaynak iste, sonra kendin kontrol et.</b> Kaynak istemek tek başına yetmez, çünkü model kaynağı da uydurabilir.</li>
+          <li><b>Çapraz kontrol yap.</b> Aynı soruyu farklı biçimde sor, başka bir model ya da arama ile karşılaştır. Çelişki çıkan yerde dur ve birincil kaynağa bak.</li>
+          <li><b>Kendinden emin tonu ölçü sayma.</b> Model yanlışı da akıcı ve kesin yazar. "Emin olmadığın iddiaları işaretle" demek yardımcı olur ama kesin bir ölçü vermez.</li>
+          <li><b>Örnekleme ile kontrol et.</b> Uzun çıktıdan rastgele 3-5 iddia seç ve doğrula. Hepsi doğruysa güvenin artar. Biri yanlışsa çıktının tamamına şüpheyle bak.</li>
+        </ul>
+        <div class="callout warn">
+          <b class="k">Kural</b>
+          <p>Doğrulamaya harcadığın çaba, yanlışın bedeliyle orantılı olsun. Arkadaşına yazacağın mesajı kontrol etmene gerek yoktur. Müşteriye giden sözleşme maddesini mutlaka kontrol edersin.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">4</span><h2>Uzun belge ve veriyle çalışma</h2></div>
+        <p>Yüklediğin her belge ve veri context window'u doldurur (Modül 1). Amaç, modelin dikkatini doğru yere vermek.</p>
+        <h3 style="margin: 20px 0 8px">Belgeyle</h3>
+        <ul class="pts">
+          <li><b>Belgeyi başa, soruyu sona koy.</b> Uzun içerik önce, talimat en sonda gelsin. Belgeyi etiketlerle sar, birden fazlaysa her birine ad ver. Bu düzen genellikle daha iyi sonuç verir.</li>
+          <li><b>Önce alıntı, sonra analiz.</b> "Soruyla ilgili cümleleri alıntıla, sonra yalnızca bu alıntılara dayanarak cevapla." Hem dikkati toplar hem doğrulamayı kolaylaştırır.</li>
+          <li><b>Çok uzunsa parçala.</b> Bölümleri ayrı özetlet, sonra özetleri birleştirip genel özet iste. Ayrıntı kaybolur, o yüzden kritik bölümlere ayrıca dön.</li>
+          <li><b>Gereksizi çıkar.</b> İçindekiler, tekrarlayan üst bilgiler, alakasız sayfalar yer kaplar ve dikkati dağıtır.</li>
+          <li><b>Özetin kime ne için olduğunu söyle.</b> "Yönetim kuruluna, karar vermek için, bir sayfa, riskler ayrı başlık."</li>
+        </ul>
+        <h3 style="margin: 24px 0 8px">Veriyle</h3>
+        <ul class="pts">
+          <li><b>Hesabı modele değil koda yaptır.</b> Toplam, ortalama, sayma ve filtreleme gibi işlerde modelden kod ya da formül yazmasını iste, sonucu kod çalıştırsın. Kod çalıştırma aracı yoksa kodu kendi ortamında çalıştır.</li>
+          <li><b>Önce yapıyı anlat.</b> Sütun adlarını, anlamlarını ve birkaç örnek satırı ver. Bin satırı yapıştırmak yerine dosya yükle ya da bir araç kullan.</li>
+          <li><b>Sonucu bildiğin bir değerle karşılaştır.</b> Satır sayısı, toplam gibi doğrulayabileceğin bir sayıyla tutarlılığa bak.</li>
+          <li><b>Kişisel veriyi anonimleştir.</b> Ad, kimlik numarası ve iletişim bilgilerini çıkar ya da maskele (Modül 4, KVKK).</li>
+        </ul>
+        <div class="callout">
+          <b class="k">Uzun işte konuşmayı yönet</b>
+          <p>Konuşma dağılmaya başlayınca modelden o ana kadarki kararların, sabit kuralların ve açık işlerin kısa bir özetini iste. Yeni bir konuşma aç ve özetle devam et.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">·</span><h2>Alıştırma</h2></div>
+        <p>Bir yapay zeka asistanıyla şu dört denemeyi yap. Bitirdikçe işaretle, ilerlemen bu tarayıcıda saklanır.</p>
+        <div>
+          <div class="ex"><input type="checkbox" id="ex-m2-1" data-ex="m2-1"><label for="ex-m2-1"><b>Talimat dönüşümü</b><span>Gerçek bir işin için kısa ve belirsiz bir talimat yaz, cevabı kaydet. Sonra aynı işi bağlam, hedef, format ve örnekle yeniden yaz. İki cevabı karşılaştır.</span></label></div>
+          <div class="ex"><input type="checkbox" id="ex-m2-2" data-ex="m2-2"><label for="ex-m2-2"><b>Üret, eleştir, düzelt</b><span>Bir metin taslağı ürettir. Sonra üç açık kriterle denetlet. Aynı denetimi yeni bir konuşmada tekrarla. Aynı hataları buldu mu?</span></label></div>
+          <div class="ex"><input type="checkbox" id="ex-m2-3" data-ex="m2-3"><label for="ex-m2-3"><b>Doğrulama avı</b><span>Modelden bir konuda üç somut iddia (sayı, tarih ya da kaynak) iste. Her birini birincil kaynakta kendin kontrol et. Kaç tanesi doğru çıktı?</span></label></div>
+          <div class="ex"><input type="checkbox" id="ex-m2-4" data-ex="m2-4"><label for="ex-m2-4"><b>Belgeyle çalışma</b><span>Birkaç sayfalık bir belge yükle. Önce soruyu belgeden önce, sonra belgeden sonra sorarak dene. Ardından "önce ilgili cümleleri alıntıla" diyerek tekrar sor. Farkı gözlemle.</span></label></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">·</span><h2>Özet</h2></div>
+        <ul class="pts">
+          <li>İyi talimat dört şeyi içerir: bağlam, hedef, format ve örnek. Boşluk bıraktığın yeri model tahminle doldurur.</li>
+          <li>Ne yapılacağını söyle, girdiyi talimattan ayır, tek istekte tek iş iste, bilmemeye izin ver.</li>
+          <li>Zor işlerde ara adımlar iste. Akıl yürütme modellerine hedefi ve kriteri ver, adımları tarif etme.</li>
+          <li>Kendine denetletme üç adımdır: üret, eleştir, düzelt. Açık kriter ver, yeni konuşmada ya da başka modelle dene, ama bunu doğrulamanın yerine koyma.</li>
+          <li>Doğrulama düzeyini riske göre seç. Sayı, kaynak ve güncel bilgiyi kontrol et, hesabı koda yaptır, kritik alanlarda uzmana danış.</li>
+          <li>Uzun belgede belgeyi başa, soruyu sona koy, önce alıntı iste. Veride hesabı kod yapsın.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn" data-done="2" type="button">Modül 2'yi tamamlandı işaretle</button>
+          <a class="btn ghost" href="#modul-1">Önceki: Modül 1</a>
+          <a class="btn ghost" href="#modul-3">Sonraki: Modül 3</a>
+        </div>
+      </div>
     </section>
 
     <!-- MODÜL 3 -->
@@ -620,7 +765,7 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
     <section data-view="sozluk" hidden>
       <p class="eyebrow">Sözlük</p>
       <h1>Temel kavramlar</h1>
-      <p class="lead">Modül 1'de geçen terimlerin kısa karşılıkları.</p>
+      <p class="lead">Modül 1 ve 2'de geçen terimlerin kısa karşılıkları.</p>
       <label class="lab" for="gl-q">Terim ara</label>
       <input id="gl-q" type="search" placeholder="örneğin: token" autocomplete="off">
       <dl class="gl" id="gl"></dl>
@@ -658,7 +803,7 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
     [1, 2, 3, 4].forEach(function (n) {
       var isDone = !!state.done[n];
       if (isDone) count++;
-      var label = isDone ? "tamamlandı" : (n === 1 ? "hazır" : "hazırlanıyor");
+      var label = isDone ? "tamamlandı" : (n <= 2 ? "hazır" : "hazırlanıyor");
       Array.prototype.forEach.call(document.querySelectorAll('.st[data-mod="' + n + '"]'), function (el) {
         el.textContent = label;
         el.classList.toggle("done", isDone);
@@ -667,15 +812,20 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
     document.getElementById("prog-text").textContent = count + " / 4 modül tamamlandı";
     document.getElementById("prog-bar").style.width = (count / 4 * 100) + "%";
     document.getElementById("cta").textContent = state.done[1] ? "Modül 1'e dön" : "Modül 1'e başla";
-    var btn = document.getElementById("done-btn");
-    btn.textContent = state.done[1] ? "Modül 1 tamamlandı. Geri al" : "Modül 1'i tamamlandı işaretle";
-    btn.classList.toggle("done", !!state.done[1]);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-done]"), function (btn) {
+      var n = btn.dataset.done;
+      btn.textContent = state.done[n] ? "Modül " + n + " tamamlandı. Geri al" : "Modül " + n + "'i tamamlandı işaretle";
+      btn.classList.toggle("done", !!state.done[n]);
+    });
   }
 
-  document.getElementById("done-btn").addEventListener("click", function () {
-    state.done[1] = !state.done[1];
-    save();
-    renderProgress();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-done]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var n = btn.dataset.done;
+      state.done[n] = !state.done[n];
+      save();
+      renderProgress();
+    });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-ex]"), function (cb) {
@@ -771,6 +921,38 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
   renderTemp();
   drawBars(document.getElementById("static-bars"), softmax(1));
 
+  /* Modül 2 demosu: talimat oluşturucu. Model çağrısı yok, yalnızca talimatın nasıl birleştiğini gösterir */
+  var pbParts = [
+    ["Bağlam", "Kim olduğun ve durum", "Bağlam: Küçük bir yazılım şirketinin müşteri destek ekibindeyim. Bir müşterinin siparişi 5 gün gecikti ve müşteri öfkeli."],
+    ["Hedef", "Çıktı ne işe yarayacak", "Hedef: Müşteriyi sakinleştiren ve yeni teslimat tarihini bildiren bir yanıt hazırla."],
+    ["Format", "Uzunluk, yapı ve ton", "Format: Konu satırı ve en fazla 120 kelimelik gövde. Düz metin, resmi ama samimi bir dil."],
+    ["Örnek", "İstediğin tondan kısa bir örnek", "Örnek ton: \"Merhaba Ayşe Hanım, siparişinizin gecikmesi için özür dileriz. Durumu şu an takip ediyoruz.\""],
+    ["Kısıt", "Yapmaması gerekenler", "Kısıt: Tazminat sözü verme. Bilmediğin bilgiyi uydurma, eksik yerleri [BURAYA] diye işaretle."]
+  ];
+  var pbList = document.getElementById("pb-list");
+  var pbOut = document.getElementById("pb-out");
+  var pbChecks = [];
+  function renderPrompt() {
+    var lines = ["Görev: Bir e-posta yaz."], n = 0;
+    pbParts.forEach(function (p, i) { if (pbChecks[i].checked) { lines.push(p[2]); n++; } });
+    var text = lines.join("\n\n");
+    pbOut.textContent = text;
+    document.getElementById("pb-count").textContent = n;
+    document.getElementById("pb-words").textContent = text.split(/\s+/).filter(Boolean).length;
+  }
+  pbParts.forEach(function (p, i) {
+    var row = document.createElement("div"); row.className = "ex";
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "pb-" + i;
+    var lab = document.createElement("label"); lab.setAttribute("for", cb.id);
+    var b = document.createElement("b"); b.textContent = p[0];
+    var sp = document.createElement("span"); sp.textContent = p[1];
+    lab.appendChild(b); lab.appendChild(sp);
+    row.appendChild(cb); row.appendChild(lab); pbList.appendChild(row);
+    cb.addEventListener("change", renderPrompt);
+    pbChecks.push(cb);
+  });
+  renderPrompt();
+
   /* Sözlük */
   var terms = [
     ["Token", "Modelin metni işlediği parça. Kelime, kelime parçası, noktalama ya da boşluk olabilir."],
@@ -793,7 +975,14 @@ label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--i
     ["Akıl yürütme modeli", "Cevap vermeden önce uzun bir iç düşünme süreci yürüten model türü."],
     ["Bilgi kesim tarihi", "Modelin eğitim verisinin bittiği tarih. Sonrasını arama ya da belge olmadan bilmez."],
     ["Benchmark", "Modelleri ortak bir test üzerinde karşılaştırma yöntemi."],
-    ["Prompt injection", "Modelin okuduğu içeriğe gizlenmiş talimatlarla modeli yönlendirme saldırısı."]
+    ["Prompt injection", "Modelin okuduğu içeriğe gizlenmiş talimatlarla modeli yönlendirme saldırısı."],
+    ["Prompt (talimat)", "Modele verdiğin metin: görev, bağlam, format ve örnekler dahil."],
+    ["Sistem talimatı", "Modelin rolünü ve kurallarını belirleyen, konuşmanın başındaki kalıcı talimat."],
+    ["Few-shot (örnekle gösterme)", "Talimata bir ila birkaç örnek girdi-çıktı çifti ekleyerek istenen biçimi göstermek."],
+    ["Adım adım düşündürme", "Modelden cevaptan önce ara adımları yazmasını istemek. Zor işlerde sonucu iyileştirebilir."],
+    ["Kendine denetletme", "Modelin kendi çıktısını açık kriterlere göre eleştirip düzeltmesi: üret, eleştir, düzelt."],
+    ["Dayandırma (grounding)", "Modeli verilen belge ya da kaynağa bağlamak: yalnızca ona dayanmasını ve alıntı yapmasını istemek."],
+    ["Çapraz kontrol", "Bir bilgiyi farklı soru biçimi, başka model ya da birincil kaynakla karşılaştırarak doğrulamak."]
   ];
   var gl = document.getElementById("gl");
   var glQ = document.getElementById("gl-q");
