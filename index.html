@@ -1,0 +1,840 @@
+<!doctype html><html lang="tr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Yapay Zeka Atölyesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Düzen: solda sabit müfredat rayı, sağda okuma sütunu. Token gösterimi (sarı parçalar) sitenin görsel dili. */
+:root {
+  --bg: #EEF1F5;
+  --surface: #FFFFFF;
+  --surface-2: #E6EBF2;
+  --ink: #0F1B2D;
+  --ink-2: #4A5A70;
+  --line: #D3DBE6;
+  --accent: #2D4FE0;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3E9FF;
+  --chip: #FFE58A;
+  --chip-alt: #FFD0A8;
+  --chip-ink: #3D2F00;
+  --warn-bg: #FFF4D6;
+  --warn-line: #D99A00;
+  --good: #1B7F4B;
+  --nest-a: #E3E9FF;
+  --nest-b: #C9D5FF;
+  --nest-c: #9DB2FF;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1220; --surface: #121B2D; --surface-2: #1A2540; --ink: #E7EDF7; --ink-2: #9FB0C8;
+    --line: #26324D; --accent: #8AA4FF; --accent-ink: #0B1220; --accent-soft: #1C2A55;
+    --chip: #5B4A0C; --chip-alt: #5A3A1C; --chip-ink: #FFE9C2; --warn-bg: #2B2410; --warn-line: #C8962A;
+    --good: #4FD18B; --nest-a: #17213D; --nest-b: #1F2E5C; --nest-c: #2C3F80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220; --surface: #121B2D; --surface-2: #1A2540; --ink: #E7EDF7; --ink-2: #9FB0C8;
+  --line: #26324D; --accent: #8AA4FF; --accent-ink: #0B1220; --accent-soft: #1C2A55;
+  --chip: #5B4A0C; --chip-alt: #5A3A1C; --chip-ink: #FFE9C2; --warn-bg: #2B2410; --warn-line: #C8962A;
+  --good: #4FD18B; --nest-a: #17213D; --nest-b: #1F2E5C; --nest-c: #2C3F80; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.65;
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.shell {
+  max-width: 1180px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px;
+}
+@media (min-width: 960px) {
+  .shell { grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-block: 32px 80px; }
+}
+
+/* Ray */
+.rail { min-width: 0; }
+@media (min-width: 960px) {
+  .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; }
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.mark { display: inline-flex; gap: 3px; }
+.mark i { width: 11px; height: 22px; border-radius: 4px; background: var(--chip); display: block; }
+.mark i:nth-child(2) { background: var(--chip-alt); }
+.mark i:nth-child(3) { background: transparent; border: 1.5px dashed var(--ink-2); }
+.brand b { font-family: var(--f-display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1.1; }
+.brand small { display: block; font-family: var(--f-mono); font-size: 0.7rem; color: var(--ink-2); font-weight: 400; margin-top: 2px; }
+
+.nav { list-style: none; margin: 16px 0 0; padding: 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+@media (min-width: 960px) { .nav { flex-direction: column; overflow: visible; margin-top: 28px; gap: 2px; } }
+.nav a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; white-space: nowrap;
+  padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+.nav a:hover { background: var(--surface-2); color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.st { font-family: var(--f-mono); font-size: 0.68rem; font-weight: 400; color: var(--ink-2); }
+.st.done { color: var(--good); }
+.nav-sep { display: none; }
+@media (min-width: 960px) { .nav-sep { display: block; height: 1px; background: var(--line); margin: 8px 12px; } }
+
+.prog { display: none; }
+@media (min-width: 960px) {
+  .prog { display: block; margin-top: 28px; padding: 0 12px; }
+  .prog p { margin: 0 0 8px; font-family: var(--f-mono); font-size: 0.74rem; color: var(--ink-2); }
+}
+.bar-track { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
+
+/* Ana sütun */
+.main { min-width: 0; max-width: 760px; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 5.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 16px; text-wrap: balance; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.35rem, 3.2vw, 1.7rem); line-height: 1.2; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; line-height: 1.3; margin: 0; }
+p { margin: 0 0 14px; max-width: 68ch; }
+.lead { font-size: 1.12rem; color: var(--ink-2); max-width: 60ch; }
+ul.pts { margin: 0 0 14px; padding-left: 20px; max-width: 68ch; }
+ul.pts li { margin-bottom: 8px; padding-left: 4px; }
+ul.pts li::marker { color: var(--accent); }
+
+.sec { padding-block: 32px 8px; border-top: 1px solid var(--line); margin-top: 24px; }
+.sec-h { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+.num { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-2); min-width: 1.6em; }
+
+/* Token parçaları */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.chip {
+  font-family: var(--f-mono); font-size: 0.92rem; background: var(--chip); color: var(--chip-ink);
+  padding: 3px 8px; border-radius: 5px; white-space: pre; line-height: 1.5;
+}
+.chip.alt { background: var(--chip-alt); }
+.chip.ghost { background: transparent; border: 1.5px dashed var(--ink-2); color: var(--ink); }
+.chip em { font-style: normal; color: var(--ink-2); margin-left: 6px; font-size: 0.8rem; }
+.strip { margin: 22px 0 6px; }
+.strip .chip { font-size: 1.05rem; padding: 6px 12px; }
+
+/* Düğmeler ve girişler */
+.btn {
+  font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; border-radius: 8px; padding: 10px 16px;
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); text-decoration: none; display: inline-block;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--surface-2); filter: none; }
+.btn.small { padding: 5px 10px; font-size: 0.82rem; font-weight: 500; }
+.btn.done { background: transparent; color: var(--good); border-color: var(--good); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+input[type="text"], input[type="search"] {
+  font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+label.lab { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); margin: 0 0 6px; }
+
+/* Video */
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: #0B1220; }
+.video .presets { margin: 12px 0 0; }
+.video details { margin-top: 12px; }
+.video summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+.video details h3 { margin: 14px 0 4px; font-size: 0.98rem; }
+.video details p { font-size: 0.94rem; margin: 0; }
+
+/* Demolar */
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 22px 0; }
+.demo-h { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.tag { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 5px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.meta { font-family: var(--f-mono); font-size: 0.8rem; color: var(--ink-2); margin: 12px 0 6px; }
+.note { font-size: 0.84rem; color: var(--ink-2); margin: 10px 0 0; }
+#tok-out { min-height: 40px; }
+.ctx { font-family: var(--f-mono); font-size: 1rem; margin: 0 0 16px; }
+.ctx span { border-bottom: 2px dashed var(--ink-2); padding: 0 14px; }
+.bars { display: grid; gap: 8px; margin: 16px 0; }
+.brow { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) 3.4rem; gap: 10px; align-items: center; font-family: var(--f-mono); font-size: 0.86rem; }
+.brow .t { background: var(--surface-2); height: 22px; border-radius: 4px; overflow: hidden; }
+.brow .f { background: var(--accent); height: 100%; width: 0; transition: width 0.2s ease; }
+.brow .p { text-align: right; font-variant-numeric: tabular-nums; }
+.tlab { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+.tlab output { font-family: var(--f-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+
+/* Kutular */
+.callout { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; margin: 20px 0; max-width: 68ch; }
+.callout.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); }
+.callout b.k { display: block; font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.callout p { margin: 0; font-size: 0.96rem; }
+
+/* İç içe kümeler */
+.nest { border-radius: 14px; padding: 12px; background: var(--nest-a); color: var(--ink); }
+.nest .nl { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1rem; line-height: 1.3; margin-bottom: 10px; }
+.nest .nl small { display: block; font-family: var(--f-body); font-weight: 400; font-size: 0.82rem; color: var(--ink-2); margin-top: 2px; }
+.nest .nest { background: var(--nest-b); }
+.nest .nest .nest { background: var(--nest-c); }
+.nest .nest .nest .nest { background: var(--accent); color: var(--accent-ink); margin-bottom: 0; }
+.nest .nest .nest .nest .nl { margin-bottom: 0; }
+.nest .nest .nest .nest .nl small { color: var(--accent-ink); opacity: 0.85; }
+.nest .nest .nest .nest .nl::after { content: none; }
+
+/* Eğitim aşamaları */
+.steps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 6px 0 20px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.step .tag { display: inline-block; margin-bottom: 10px; }
+.step p { font-size: 0.92rem; margin-bottom: 10px; }
+.step .res { font-size: 0.84rem; color: var(--ink-2); margin: 0; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* Ayarlar listesi */
+.set { display: grid; gap: 4px 20px; grid-template-columns: minmax(0, 1fr); padding: 14px 0; border-top: 1px solid var(--line); max-width: 68ch; }
+.set:last-of-type { border-bottom: 1px solid var(--line); }
+@media (min-width: 640px) { .set { grid-template-columns: 11rem minmax(0, 1fr); } }
+.set dt { font-family: var(--f-mono); font-size: 0.86rem; font-weight: 500; }
+.set dd { margin: 0; }
+.set dd small { display: block; color: var(--ink-2); margin-top: 4px; font-size: 0.86rem; }
+
+/* Matematik kartları */
+.cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 6px 0 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.card h3 { margin-bottom: 8px; }
+.card p { font-size: 0.92rem; margin-bottom: 8px; }
+.card .one { font-size: 0.84rem; color: var(--ink-2); margin: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+
+/* Zaman çizgisi */
+.tl { list-style: none; margin: 0 0 14px; padding: 0; max-width: 68ch; }
+.tl li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.tl li:last-child { border-bottom: 1px solid var(--line); }
+.tl .y { font-family: var(--f-mono); font-size: 0.84rem; color: var(--accent); padding-top: 2px; }
+.tl .d { font-size: 0.96rem; }
+@media (max-width: 480px) { .tl li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Alıştırma */
+.ex { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; max-width: 68ch; }
+.ex:last-of-type { border-bottom: 1px solid var(--line); }
+.ex input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
+.ex label { cursor: pointer; display: block; }
+.ex b { display: block; font-weight: 600; }
+.ex span { color: var(--ink-2); font-size: 0.92rem; }
+
+/* Ana sayfa */
+.hero { padding-block: 8px 12px; }
+.mgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 28px 0 8px; }
+.mcard { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-decoration: none; color: var(--ink); min-width: 0; }
+.mcard:hover { border-color: var(--accent); }
+.mcard p { font-size: 0.92rem; color: var(--ink-2); margin: 0; }
+.mcard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.mcard .mn { font-family: var(--f-mono); font-size: 0.74rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Yakında sayfaları */
+.soon-pill { display: inline-block; font-family: var(--f-mono); font-size: 0.72rem; padding: 3px 9px; border-radius: 5px; border: 1px dashed var(--ink-2); color: var(--ink-2); margin-bottom: 14px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* Sözlük */
+.gl { margin: 18px 0 0; padding: 0; }
+.gl div { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 2px 20px; grid-template-columns: minmax(0, 1fr); max-width: 68ch; }
+@media (min-width: 640px) { .gl div { grid-template-columns: 11rem minmax(0, 1fr); } }
+.gl dt { font-family: var(--f-mono); font-size: 0.86rem; font-weight: 500; }
+.gl dd { margin: 0; font-size: 0.96rem; }
+.empty { color: var(--ink-2); padding: 14px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill, .brow .f { transition: none; }
+}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#giris">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>Yapay Zeka Atölyesi</b><small>eğitim seti · 4 modül</small></span>
+    </a>
+    <ul class="nav">
+      <li><a href="#giris" data-to="giris">Giriş</a></li>
+      <li class="nav-sep" aria-hidden="true"></li>
+      <li><a href="#modul-1" data-to="modul-1"><span>Modül 1</span><span class="st" data-mod="1"></span></a></li>
+      <li><a href="#modul-2" data-to="modul-2"><span>Modül 2</span><span class="st" data-mod="2"></span></a></li>
+      <li><a href="#modul-3" data-to="modul-3"><span>Modül 3</span><span class="st" data-mod="3"></span></a></li>
+      <li><a href="#modul-4" data-to="modul-4"><span>Modül 4</span><span class="st" data-mod="4"></span></a></li>
+      <li class="nav-sep" aria-hidden="true"></li>
+      <li><a href="#sozluk" data-to="sozluk">Sözlük</a></li>
+    </ul>
+    <div class="prog">
+      <p id="prog-text">0 / 4 modül tamamlandı</p>
+      <div class="bar-track"><div class="bar-fill" id="prog-bar"></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- GİRİŞ -->
+    <section data-view="giris">
+      <div class="hero">
+        <p class="eyebrow">Eğitim seti</p>
+        <h1>Yapay zekayı iyi kullanmak için önce nasıl çalıştığını anla</h1>
+        <p class="lead">Dört kısa modül. Her birinde gereken bilgi, deneyebileceğin bir demo, bir alıştırma ve bir özet var. Gereksiz ayrıntı yok.</p>
+        <div class="strip chips" aria-label="Örnek: model sıradaki parçayı tahmin eder">
+          <span class="chip">Türkiye'nin</span><span class="chip alt">başkenti</span><span class="chip ghost">Ankara<em>%95</em></span>
+        </div>
+        <p class="note">Bir dil modeli yalnızca bunu yapar: sıradaki parçayı olasılıkla seçer. Geri kalan her şey buradan çıkar.</p>
+        <div class="actions">
+          <a class="btn" id="cta" href="#modul-1">Modül 1'e başla</a>
+          <a class="btn ghost" href="#sozluk">Sözlüğe bak</a>
+        </div>
+      </div>
+
+      <div class="mgrid">
+        <a class="mcard" href="#modul-1">
+          <div class="top"><span class="mn">Modül 1</span><span class="st" data-mod="1"></span></div>
+          <h3>Model nasıl çalışır?</h3>
+          <p>Token, context window, olasılıkla üretim, eğitim aşamaları ve ayarlar. Temel matematik, tarihçe, benchmark ve güvenlik girişi dahil. Yaklaşık 20 dakika.</p>
+        </a>
+        <a class="mcard" href="#modul-2">
+          <div class="top"><span class="mn">Modül 2</span><span class="st" data-mod="2"></span></div>
+          <h3>Verimli kullanım</h3>
+          <p>İyi talimat yazma, adım adım düşündürme, sonucu doğrulama, uzun belge ve veriyle çalışma.</p>
+        </a>
+        <a class="mcard" href="#modul-3">
+          <div class="top"><span class="mn">Modül 3</span><span class="st" data-mod="3"></span></div>
+          <h3>Araçlar ve geliştirme</h3>
+          <p>Araç kullanımı, MCP, RAG, ajanlar, model seçimi ve kod asistanları.</p>
+        </a>
+        <a class="mcard" href="#modul-4">
+          <div class="top"><span class="mn">Modül 4</span><span class="st" data-mod="4"></span></div>
+          <h3>Güvenlik ve güncel kalma</h3>
+          <p>Prompt injection, veri gizliliği, KVKK, kendi test setin ve yeni gelişmeleri takip etme sistemi.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- MODÜL 1 -->
+    <section data-view="modul-1" hidden>
+      <p class="eyebrow">Modül 1 · yaklaşık 20 dakika</p>
+      <h1>Model nasıl çalışır?</h1>
+      <p class="lead">Bir dil modelinin içinde ne olduğunu, neden yanıldığını ve çıktısını neyin değiştirdiğini anlamak için gereken temel bilgiler.</p>
+      <div class="callout">
+        <b class="k">Bu modülün sonunda</b>
+        <p>Modelin metni nasıl gördüğünü, neden halüsinasyon ürettiğini, uzun konuşmalarda neden tutarsızlaştığını, eğitimin davranışı nasıl şekillendirdiğini ve ayarların çıktıyı nasıl değiştirdiğini açıklayabilirsin. Matematik bölümü sezgi düzeyindedir.</p>
+      </div>
+
+      <div class="demo video">
+        <div class="demo-h"><span class="tag">İzle</span><h3>Modülün video özeti · 3:25</h3></div>
+        <video id="m1-video" controls playsinline preload="metadata" poster="video/modul-1-kapak.jpg">
+          <source src="video/modul-1.mp4" type="video/mp4">
+          Tarayıcın video oynatmayı desteklemiyor. <a href="video/modul-1.mp4">Videoyu indir</a>.
+        </video>
+        <div class="presets" aria-label="Video bölümleri"><button type="button" class="btn ghost small" data-seek="0.05">0:00 · Giriş</button><button type="button" class="btn ghost small" data-seek="13.68">0:13 · Token</button><button type="button" class="btn ghost small" data-seek="41.92">0:41 · Context window</button><button type="button" class="btn ghost small" data-seek="73.65">1:13 · Sıradaki token</button><button type="button" class="btn ghost small" data-seek="93.62">1:33 · Halüsinasyon</button><button type="button" class="btn ghost small" data-seek="120.28">2:00 · Eğitim aşamaları</button><button type="button" class="btn ghost small" data-seek="157.42">2:37 · Ayarlar</button><button type="button" class="btn ghost small" data-seek="186.52">3:06 · Özet</button></div>
+        <p class="note">Video; token, context window, tahmin ve halüsinasyon, eğitim aşamaları ve ayarları anlatır. Matematik, tarihçe, benchmark ve güvenlik konuları sayfanın devamındadır. Seslendirme bilgisayar sesidir.</p>
+        <details><summary>Video metnini oku</summary><h3>Giriş</h3><p>Yapay zekayı iyi kullanmanın ilk adımı, nasıl çalıştığını anlamak. Bu videoda dört konuya bakacağız: token ve bağlam penceresi, tahmin ve halüsinasyon, eğitim aşamaları ve çıktıyı değiştiren ayarlar.</p><h3>Token</h3><p>Model metni bizim gibi harf harf ya da kelime kelime okumaz. Metni önce token adı verilen parçalara böler. Bir token; bir kelime, kelimenin bir parçası, bir noktalama işareti ya da bir boşluk olabilir. Sonra her parçayı bir sayıya çevirir. Modelin gerçekte işlediği şey bu sayı dizisidir. Türkçe, ekler yüzünden genellikle İngilizceden daha fazla token harcar. Model harfleri değil parçaları gördüğü için, harf sayma gibi basit işlerde bile hata yapabilir.</p><h3>Context window</h3><p>Context window, yani bağlam penceresi, modelin tek seferde önünde tutabildiği toplam token miktarıdır. Sistem talimatı, mesajların, modelin cevapları ve yüklediğin belgeler bu alanı birlikte paylaşır. Konuşma uzadıkça pencere dolar. Dolduğunda, kullanılan araca göre eski içerik kırpılabilir ya da özetlenebilir. Model bu yüzden baştaki talimatı unutmuş gibi davranabilir. Pencere dolmasa bile, çok uzun metinde bazı ayrıntılar gözden kaçabilir. Pratik kural: konu değiştiğinde yeni bir konuşma başlat.</p><h3>Sıradaki token</h3><p>Dil modelinin temel işi şudur: verilen metne bakıp sıradaki token için bir olasılık dağılımı hesaplamak. Örneğin Türkiye'nin başkenti ifadesinden sonra en yüksek olasılık Ankara'ya verilir. Buradaki sayılar temsilidir. Model bir token seçer, metne ekler ve aynı işlemi tekrarlar. Cevap, bu döngüyle parça parça oluşur.</p><h3>Halüsinasyon</h3><p>Bu mekanizma doğru olanı değil, akla yatkın olanı üretir. Çoğu zaman ikisi aynıdır, ama her zaman değil. Model bazen akıcı ve kendinden emin bir dille yanlış ya da uydurma bilgi yazar. Buna halüsinasyon denir. Risk; az bilinen konularda, güncel olaylarda, kesin sayı ve tarihlerde ve kaynak istendiğinde artar. Modele güncel kaynak vermek riski azaltır, ama sıfırlamaz. Kritik bilgiyi mutlaka bağımsız olarak doğrula.</p><h3>Eğitim aşamaları</h3><p>Peki model bunları nasıl öğrenir? Genel yapı üç aşamalıdır. Birinci aşama ön eğitim. Model çok büyük miktarda metin ve kod üzerinde sıradaki tokeni tahmin etmeyi öğrenir. Sonuçta ortaya ham bir model çıkar. İkinci aşama ince ayar. Örnek talimat ve yanıt çiftleriyle model, talimatları takip etmeye yönlendirilir. Üçüncü aşama hizalama. İnsan ya da yapay zeka geri bildirimiyle model daha yararlı, dürüst ve zararsız cevaplara yönlendirilir. İnsan geri bildirimini kullanan yaygın yöntemlerden biri RLHF'dir. Eğitim verisi belirli bir tarihte biter. Model sonrasını, arama ya da belge verilmedikçe bilmez.</p><h3>Ayarlar</h3><p>Son konu ayarlar. Temperature, olasılık dağılımının ne kadar keskin ya da yayvan olacağını belirler. Düşük değerde model neredeyse her seferinde en olası tokeni seçer. Çıktı daha tutarlı olur, ama doğru olması garanti değildir. Yüksek değerde diğer adayların şansı artar. Çıktı çeşitlenir, hata riski de yükselebilir. Top-p seçimi en olası adaylarla sınırlar. Maksimum çıktı cevabın uzunluk sınırıdır. Sistem talimatı ise modelin rolünü ve kurallarını belirler.</p><h3>Özet</h3><p>Özetle: model metni token olarak görür ve sınırlı bir bağlam penceresinde çalışır. Sıradaki tokeni olasılıkla üretir. Bu yüzden güçlüdür, ama yanılabilir. Davranışını eğitim aşamaları şekillendirir, çıktısını ise verdiğin bağlam ve ayarlar etkiler. Şimdi sayfadaki demoları dene ve alıştırmaları yap.</p></details>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">1</span><h2>Büyük resim</h2></div>
+        <p>Yapay zeka, makine öğrenmesi, derin öğrenme ve büyük dil modeli iç içe geçmiş kümelerdir. Dıştan içe doğru:</p>
+        <div class="nest">
+          <span class="nl">Yapay zeka<small>İnsan zekası gerektiren işleri yapan sistemlerin genel adı. Örnek: satranç motoru, öneri sistemi.</small></span>
+          <div class="nest">
+            <span class="nl">Makine öğrenmesi<small>Kuralları elle yazmak yerine veriden öğrenen yöntem. Örnek: spam filtresi, fiyat tahmini.</small></span>
+            <div class="nest">
+              <span class="nl">Derin öğrenme<small>Çok katmanlı yapay sinir ağlarıyla makine öğrenmesi. Örnek: yüz tanıma, ses tanıma.</small></span>
+              <div class="nest">
+                <span class="nl">Büyük dil modeli (LLM)<small>Çok büyük metin verisiyle eğitilmiş, metin üreten model. Örnek: Claude, GPT, Gemini, Llama.</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:16px">Bu eğitimin odağı en içteki küme olan LLM'lerdir. Günlük hayatta "yapay zeka" dediğimizde çoğunlukla bunları kastediyoruz.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">2</span><h2>Token: modelin metni görme biçimi</h2></div>
+        <p>Model kelimeleri ve harfleri doğrudan görmez. Metin önce <b>token</b> adı verilen parçalara bölünür. Bir token bir kelime, kelimenin bir parçası, bir noktalama işareti ya da boşluk olabilir. Model metni bu parçaların sayı karşılıklarından oluşan bir dizi olarak işler.</p>
+
+        <div class="demo">
+          <div class="demo-h"><span class="tag">Dene</span><h3>Metin parçalara nasıl bölünür?</h3></div>
+          <label class="lab" for="tok-in">Bir metin yaz</label>
+          <input id="tok-in" type="text" value="Anlayamadıklarımızdan mısınız?" autocomplete="off">
+          <div class="presets" id="tok-presets"></div>
+          <div id="tok-out" class="chips" aria-live="polite"></div>
+          <p class="meta"><span id="tok-count">0</span> parça · <span id="tok-chars">0</span> karakter</p>
+          <p class="note">Basitleştirilmiş gösterim: burada her kelime 4 harflik parçalara bölünür. Gerçek tokenizer'lar kelimeleri öğrenilmiş bir sözlüğe göre böler ve sonuç modele göre değişir.</p>
+        </div>
+
+        <p><b>Pratik sonuçları</b></p>
+        <ul class="pts">
+          <li><b>Türkçe genellikle İngilizceden daha fazla token harcar.</b> Ekler yüzünden kelimeler daha çok parçaya bölünür. Aynı içerik için bu, daha dolu context ve daha yüksek maliyet demektir.</li>
+          <li><b>Harf sayma ve kelime ters çevirme gibi işlerde hata çıkabilir.</b> Model harfleri değil token'ları görür.</li>
+          <li><b>Fiyatlandırma ve limitler token üzerinden hesaplanır.</b> API kullanırken hem girdi hem çıktı token'ları sayılır.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">3</span><h2>Context window: modelin çalışma belleği</h2></div>
+        <p><b>Context window</b>, modelin tek seferde önünde tutabildiği toplam token miktarıdır. Mesajların, modelin cevapları, yüklediğin belgeler ve sistem talimatları buna dahildir. Konuşma uzadıkça hepsi birikir.</p>
+        <ul class="pts">
+          <li><b>Model konuşmalar arasında kendiliğinden hatırlamaz.</b> Önceki konuşma, bellek özelliği ya da yeniden verilen bağlam yoksa onu bilmez.</li>
+          <li><b>Pencere dolarsa</b> eski içerik kırpılır ya da özetlenir. Model baştaki talimatları unutmuş gibi davranabilir.</li>
+          <li><b>Pencere büyük olsa bile</b> çok uzun bağlamda ortadaki ayrıntıların kaçma ihtimali artar. Önemli bilgiyi başa ya da sona koymak ve gereksiz içeriği çıkarmak iyi bir alışkanlıktır.</li>
+        </ul>
+        <div class="callout">
+          <b class="k">Pratik kural</b>
+          <p>Konu değiştiğinde yeni bir konuşma başlat. Uzun ve dağınık bir konuşma, kısa ve net olandan genellikle daha kötü sonuç verir.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">4</span><h2>Temel mekanizma: sıradaki token'ı tahmin etmek</h2></div>
+        <p>Bir dil modeli verilen metne bakıp sıradaki token için bir <b>olasılık dağılımı</b> hesaplar, birini seçer, metne ekler ve bunu tekrarlar. Cevap, bu döngünün token token uzamasıyla oluşur.</p>
+        <p>Örnek: "Türkiye'nin başkenti" cümlesinden sonra model şuna benzer bir dağılım üretir (skorlar açıklama amaçlıdır):</p>
+        <div class="bars" id="static-bars"></div>
+        <p>Model bir veritabanından bilgi çekmez. Örüntüleri öğrenmiştir ve en akla yatkın devamı üretir. Bu yüzden çok güçlüdür, aynı sebeple hata da yapabilir.</p>
+
+        <h3 style="margin: 24px 0 8px">Halüsinasyon neden olur?</h3>
+        <p><b>Halüsinasyon</b>, modelin akıcı ve kendinden emin ama yanlış ya da uydurma bilgi üretmesidir.</p>
+        <ul class="pts">
+          <li>Model doğru olanı değil, akla yatkın olanı üretmek üzere eğitilmiştir.</li>
+          <li>Az bilinen konularda, güncel olaylarda ve çok spesifik ayrıntılarda (tarih, sayı, kaynak, isim) eğitim verisi yetersizdir.</li>
+          <li>Model boşluğu "bilmiyorum" demek yerine akla yatkın bir devamla doldurabilir.</li>
+        </ul>
+        <div class="callout warn">
+          <b class="k">En riskli alanlar</b>
+          <p>Kaynak ve alıntı üretme, kesin sayı ve tarihler, güncel bilgiler, nadir kişi ve kurum bilgileri. Azaltmak için modele güncel kaynak ver (web arama, belge), kaynak iste ve kritik bilgiyi bağımsız olarak doğrula.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">5</span><h2>Model nasıl eğitilir?</h2></div>
+        <p>Bir LLM tek adımda oluşmaz. Genel yapı üç aşamalıdır:</p>
+        <div class="steps">
+          <div class="step">
+            <span class="tag">Aşama 1</span>
+            <h3>Ön eğitim</h3>
+            <p>Çok büyük miktarda metin ve kod üzerinde sıradaki token tahmin edilir. En pahalı aşamadır.</p>
+            <p class="res">Sonuç: dili ve örüntüleri bilen ama henüz asistan gibi davranmayan ham model.</p>
+          </div>
+          <div class="step">
+            <span class="tag">Aşama 2</span>
+            <h3>İnce ayar</h3>
+            <p>Örnek soru-cevap ve talimat-yanıt çiftleriyle model yönlendirilir.</p>
+            <p class="res">Sonuç: talimatları takip eden model.</p>
+          </div>
+          <div class="step">
+            <span class="tag">Aşama 3</span>
+            <h3>Hizalama</h3>
+            <p>İnsan ya da yapay zeka geri bildirimiyle model yararlı, dürüst ve zararsız cevaplara yönlendirilir (örneğin RLHF).</p>
+            <p class="res">Sonuç: güvenli ve kullanışlı asistan davranışı.</p>
+          </div>
+        </div>
+        <p>Son dönemde <b>akıl yürütme (reasoning) modelleri</b> öne çıktı. Bunlar cevap vermeden önce uzun bir iç düşünme süreci yürütür ve bu davranış pekiştirmeli öğrenmeyle geliştirilir. Zor problemlerde daha iyi sonuç verirler, ancak daha yavaş ve daha pahalı olabilirler.</p>
+        <div class="callout warn">
+          <b class="k">Bilgi kesim tarihi</b>
+          <p>Modelin eğitim verisi belirli bir tarihte biter. Sonrasında olanları, web arama ya da belge verilmedikçe bilmez. Güncel bilgi gereken sorularda arama açık olmalı ya da kaynak verilmelidir.</p>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">6</span><h2>Çıktıyı değiştiren ayarlar</h2></div>
+        <p>Model sıradaki token için olasılıklar üretir. Hangisinin seçileceğini <b>örnekleme ayarları</b> belirler.</p>
+        <dl style="margin:0 0 20px">
+          <div class="set"><dt>Temperature</dt><dd>Düşükse model en olası token'a yakın seçer: tutarlı, öngörülebilir. Yüksekse seçenekler çeşitlenir: yaratıcı, daha riskli.<small>Kod, veri çıkarma, analiz için düşük. Fikir üretme, yaratıcı yazı için yüksek.</small></dd></div>
+          <div class="set"><dt>Top-p</dt><dd>Seçimi, olasılıkları toplamı belirli bir eşiğe ulaşan en olası token'larla sınırlar.<small>Temperature ile birlikte çeşitliliği kontrol etmek için.</small></dd></div>
+          <div class="set"><dt>Maksimum çıktı</dt><dd>Modelin üretebileceği en fazla token sayısı.<small>Cevap yarıda kesiliyorsa artır, maliyeti sınırlamak için azalt.</small></dd></div>
+          <div class="set"><dt>Sistem talimatı</dt><dd>Modelin rolünü ve kurallarını belirleyen, konuşmanın başındaki gizli talimat.<small>Tutarlı davranış ve format için.</small></dd></div>
+        </dl>
+
+        <div class="demo">
+          <div class="demo-h"><span class="tag">Dene</span><h3>Temperature dağılımı nasıl değiştirir?</h3></div>
+          <p class="ctx">Türkiye'nin başkenti<span></span></p>
+          <div class="tlab"><label for="temp">Temperature</label><output id="temp-val" for="temp">1.0</output></div>
+          <input id="temp" type="range" min="0.1" max="2" step="0.1" value="1">
+          <div class="bars" id="temp-bars"></div>
+          <div class="sample-row">
+            <button class="btn" id="sample-btn" type="button">Bir token örnekle</button>
+            <div class="chips" id="samples" aria-live="polite"></div>
+          </div>
+          <p class="note">Düşük değerde Ankara neredeyse her seferinde seçilir. Değeri yükseltip birkaç kez örnekle: aynı soruya neden farklı cevaplar geldiğini görürsün. Skorlar örnektir, gerçek modellerde binlerce aday vardır.</p>
+        </div>
+        <p class="note">Sohbet arayüzlerinin çoğunda bu ayarlar sabittir ve gizlidir. Asıl erişim API üzerinden olur (Modül 3).</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">7</span><h2>Temel matematik: sezgi düzeyinde</h2></div>
+        <p>Aşağıdaki dört fikir, modelin içinde ne olduğunu anlamak için yeterlidir. Formül ezberlemene gerek yok.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>Vektör ve embedding</h3>
+            <p>Her token yüzlerce ya da binlerce sayıdan oluşan bir vektöre dönüştürülür. Anlamca yakın kelimelerin vektörleri de yakındır. Yakınlık genellikle kosinüs benzerliğiyle ölçülür.</p>
+            <p class="one">Arama ve RAG sistemlerinin temeli (Modül 3).</p>
+          </div>
+          <div class="card">
+            <h3>Olasılık ve softmax</h3>
+            <p>Model her token için bir puan hesaplar. Softmax bu puanları toplamı %100 eden olasılıklara çevirir. Temperature, puanların nasıl dağıtılacağını değiştirir.</p>
+            <p class="one">Yukarıdaki demoda bunu kendin gördün.</p>
+          </div>
+          <div class="card">
+            <h3>Attention ve transformer</h3>
+            <p>Transformer mimarisi 2017'de tanıtıldı ve bugünkü LLM'lerin temelidir. Attention ile model, bir token'ı işlerken diğer token'lara ne kadar dikkat etmesi gerektiğini hesaplar.</p>
+            <p class="one">"Ali kitabı Ayşe'ye verdi, çünkü o istemişti" cümlesinde "o"yu doğru kişiye bağlar.</p>
+          </div>
+          <div class="card">
+            <h3>Kayıp ve gradyan inişi</h3>
+            <p>Eğitimde model tahmin yapar ve tahminin ne kadar yanlış olduğu (kayıp) ölçülür. Gradyan inişi, milyarlarca parametreyi kaybı azaltacak yönde küçük adımlarla günceller.</p>
+            <p class="one">Parametreler, modelin bilgisinin saklandığı sayılardır.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">8</span><h2>Kısa tarihçe</h2></div>
+        <ol class="tl">
+          <li><span class="y">1950'ler</span><span class="d">Alan Turing "makineler düşünebilir mi?" sorusunu ortaya atar. 1956'da yapay zeka bir araştırma alanı olarak adını alır.</span></li>
+          <li><span class="y">1980'ler</span><span class="d">Geri yayılım (backpropagation) yaygınlaşır, sinir ağlarını eğitmek pratik hale gelir.</span></li>
+          <li><span class="y">2012</span><span class="d">Derin öğrenme, görüntü tanıma yarışmasındaki büyük sıçrayışla ana akıma girer.</span></li>
+          <li><span class="y">2017</span><span class="d">Transformer mimarisi tanıtılır, bugünkü LLM'lerin temeli atılır.</span></li>
+          <li><span class="y">2018-2020</span><span class="d">Büyük ölçekli ön eğitimle ilk güçlü dil modelleri çıkar. Ölçek büyüdükçe yetenekler artar.</span></li>
+          <li><span class="y">2022</span><span class="d">Sohbet tabanlı asistanlar kitlelere ulaşır. Hizalama sayesinde modeller kullanışlı hale gelir.</span></li>
+          <li><span class="y">2023-2024</span><span class="d">Görsel ve ses anlayan modeller, uzun context ve araç kullanımı yaygınlaşır.</span></li>
+          <li><span class="y">2025'ten itibaren</span><span class="d">Akıl yürütme modelleri ve ajanlar (planlayıp araç kullanarak çok adımlı iş yapan sistemler) öne çıkar.</span></li>
+        </ol>
+        <p>Alan hızlı değişiyor, ama temel fikirler (token, context, olasılıkla üretim, eğitim aşamaları) sabit kalıyor.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">9</span><h2>Modeller nasıl ölçülür?</h2></div>
+        <p><b>Benchmark</b>, modellerin ortak bir test üzerinde karşılaştırılmasıdır. Bilgi, matematik, kodlama ya da akıl yürütme testleri olabilir. Yeni model duyurularında genellikle bu skorlar paylaşılır.</p>
+        <ul class="pts">
+          <li><b>Skor, senin işin için başarı garantisi değildir.</b> Benchmark genel yeteneği ölçer, senin görevin farklı olabilir.</li>
+          <li><b>Testler zamanla doyar.</b> Modeller bir testte çok yüksek skora ulaşınca testin ayırt ediciliği azalır, test verisinin eğitime sızması da mümkündür.</li>
+          <li><b>En güvenilir ölçüm kendi örneklerindir.</b> Kendi işinden 10-20 gerçek örnek toplayıp modelleri bunlarla karşılaştırmak genel skorlardan daha öğreticidir (Modül 4).</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">10</span><h2>Güvenlik, gizlilik ve düzenleme</h2></div>
+        <p>Ayrıntısı Modül 4'te. Şimdilik üç kural yeterli:</p>
+        <ul class="pts">
+          <li><b>Hassas veriyi bilinçsizce paylaşma.</b> Kimlik numarası, şifre, müşteri verisi ve ticari sırları, aracın veri politikasını bilmeden girme. Kişisel veri söz konusuysa Türkiye'de KVKK geçerlidir.</li>
+          <li><b>Çıktıya körü körüne güvenme.</b> Hukuk, sağlık, finans ve güvenlikte modelin cevabı karar değil ön bilgidir. Doğrulama şarttır.</li>
+          <li><b>Dışarıdan gelen içeriği talimat sanma.</b> Modelin okuduğu bir web sayfası ya da belge, içine gizlenmiş talimatlarla modeli yönlendirmeye çalışabilir (prompt injection). Araç kullanan ajanlarda bu risk özellikle önemlidir.</li>
+        </ul>
+        <p>AB Yapay Zeka Tüzüğü (AI Act) gibi düzenlemeler risk seviyesine göre kurallar getirir. Ürün geliştiriyorsan ilgili ülkenin güncel mevzuatını ayrıca kontrol etmelisin.</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">11</span><h2>Güncel kalma: başlangıç alışkanlığı</h2></div>
+        <ul class="pts">
+          <li>Kullandığın model sağlayıcıların resmi blog ve sürüm notlarını takip et. Hızlı değişen bilginin birincil kaynağı orasıdır.</li>
+          <li>Bir model ya da özellik duyurulduğunda kendi örnek görevlerinle kısa bir deneme yap. Pazarlama dilinden çok kendi sonucuna güven.</li>
+          <li>Güncel bilgi gereken sorularda modelin hafızasına değil, arama ve kaynaklara dayan.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">·</span><h2>Alıştırma</h2></div>
+        <p>Bir yapay zeka asistanıyla şu üç denemeyi yap. Bitirdikçe işaretle, ilerlemen bu tarayıcıda saklanır.</p>
+        <div>
+          <div class="ex"><input type="checkbox" id="ex-1" data-ex="1"><label for="ex-1"><b>Harf testi</b><span>12-15 harfli bir Türkçe kelimenin harf sayısını ve ters yazılışını sor. Token yapısı yüzünden hata çıkıyor mu?</span></label></div>
+          <div class="ex"><input type="checkbox" id="ex-2" data-ex="2"><label for="ex-2"><b>Kaynak testi</b><span>Az bilinen bir kitap ya da makale için kaynak ve sayfa numarasıyla özet iste, sonra kaynağı kendin doğrula. Uydurma kaynak üretti mi?</span></label></div>
+          <div class="ex"><input type="checkbox" id="ex-3" data-ex="3"><label for="ex-3"><b>Tekrar testi</b><span>Aynı yaratıcı isteği üç kez yeniden üret (örneğin bir ürün için 5 isim öner). Cevaplar neden birbirinden farklı?</span></label></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="num">·</span><h2>Özet</h2></div>
+        <ul class="pts">
+          <li>LLM'ler token'larla çalışır. Türkçe genelde daha çok token harcar.</li>
+          <li>Context window modelin çalışma belleğidir. Dolup dağıldıkça kalite düşer, konu değişince yeni konuşma aç.</li>
+          <li>Model sıradaki token'ı olasılıkla üretir. Doğruyu bilmek değil akla yatkın olanı yazmak üzerine kuruludur, bu yüzden halüsinasyon olur.</li>
+          <li>Eğitim: ön eğitim, ince ayar, hizalama. Bilgi kesim tarihinden sonrası için arama ya da kaynak gerekir.</li>
+          <li>Temperature düşükse tutarlı, yüksekse çeşitli çıktı verir.</li>
+          <li>Benchmark skoru yol göstericidir. Asıl ölçü kendi örnek görevlerindir.</li>
+          <li>Hassas veri paylaşımında dikkatli ol, kritik çıktıları doğrula.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn" id="done-btn" type="button">Modül 1'i tamamlandı işaretle</button>
+          <a class="btn ghost" href="#modul-2">Sonraki: Modül 2</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODÜL 2 -->
+    <section data-view="modul-2" hidden>
+      <p class="eyebrow">Modül 2</p>
+      <h1>Verimli kullanım</h1>
+      <p class="lead">Aynı model, farklı talimatla çok farklı sonuç verir. Bu modül iyi talimat yazmayı ve sonucu güvenle kullanmayı anlatacak.</p>
+      <span class="soon-pill">Hazırlanıyor</span>
+      <div class="callout"><b class="k">Önkoşul</b><p>Modül 1'deki token, context window ve halüsinasyon fikirleri bu modülün dayanağıdır.</p></div>
+      <h3 style="margin: 24px 0 8px">Bu modülde olacaklar</h3>
+      <ul class="pts">
+        <li><b>İyi talimat yazma:</b> bağlam, hedef, format ve örnek verme.</li>
+        <li><b>Adım adım düşündürme</b> ve çıktıyı modele kendine denetletme.</li>
+        <li><b>Sonucu doğrulama:</b> kaynak isteme, çapraz kontrol, modelin nerede güvenilmez olduğunu bilme.</li>
+        <li><b>Uzun belge ve veriyle çalışma:</b> özetleme, analiz, context'i verimli kullanma.</li>
+        <li>Bir alıştırma ve özet.</li>
+      </ul>
+      <div class="pager"><a class="btn ghost" href="#modul-1">Önceki: Modül 1</a><a class="btn ghost" href="#modul-3">Sonraki: Modül 3</a></div>
+    </section>
+
+    <!-- MODÜL 3 -->
+    <section data-view="modul-3" hidden>
+      <p class="eyebrow">Modül 3</p>
+      <h1>Araçlar ve geliştirme</h1>
+      <p class="lead">Modeli kendi verine ve araçlarına bağlamak, onu yalnızca sohbet eden bir sistemden iş yapan bir sisteme dönüştürür.</p>
+      <span class="soon-pill">Hazırlanıyor</span>
+      <div class="callout warn"><b class="k">Güncellik</b><p>Bu modüldeki model ve araç bilgileri hızlı değiştiği için yazılırken güncel kaynaklardan çekilecek.</p></div>
+      <h3 style="margin: 24px 0 8px">Bu modülde olacaklar</h3>
+      <ul class="pts">
+        <li><b>Araç kullanımı, MCP ve RAG:</b> modeli kendi verinle ve dış sistemlerle besleme.</li>
+        <li><b>Ajanlar:</b> planlama, alt ajanlar, hafıza.</li>
+        <li><b>Model seçimi:</b> kalite, hız ve maliyet dengesi.</li>
+        <li><b>Kod asistanları:</b> geliştirme sürecine dahil etme.</li>
+        <li>Uygulamalı bir mini proje.</li>
+      </ul>
+      <div class="pager"><a class="btn ghost" href="#modul-2">Önceki: Modül 2</a><a class="btn ghost" href="#modul-4">Sonraki: Modül 4</a></div>
+    </section>
+
+    <!-- MODÜL 4 -->
+    <section data-view="modul-4" hidden>
+      <p class="eyebrow">Modül 4</p>
+      <h1>Güvenlik ve güncel kalma</h1>
+      <p class="lead">Modeli güvenle kullanmak ve değişen bir alanda bilgini taze tutmak için gereken minimum sistem.</p>
+      <span class="soon-pill">Hazırlanıyor</span>
+      <h3 style="margin: 24px 0 8px">Bu modülde olacaklar</h3>
+      <ul class="pts">
+        <li><b>Güvenlik:</b> prompt injection, veri gizliliği, KVKK ve AB AI Act'in temel çerçevesi.</li>
+        <li><b>Değerlendirme:</b> benchmark'ları doğru okuma ve kendi test setini kurma.</li>
+        <li><b>Güncel kalma:</b> güvenilir kaynaklar ve yeni bir modeli ya da aracı hızlıca değerlendirme yöntemi.</li>
+        <li>Bir alıştırma ve özet.</li>
+      </ul>
+      <div class="pager"><a class="btn ghost" href="#modul-3">Önceki: Modül 3</a><a class="btn ghost" href="#giris">Girişe dön</a></div>
+    </section>
+
+    <!-- SÖZLÜK -->
+    <section data-view="sozluk" hidden>
+      <p class="eyebrow">Sözlük</p>
+      <h1>Temel kavramlar</h1>
+      <p class="lead">Modül 1'de geçen terimlerin kısa karşılıkları.</p>
+      <label class="lab" for="gl-q">Terim ara</label>
+      <input id="gl-q" type="search" placeholder="örneğin: token" autocomplete="off">
+      <dl class="gl" id="gl"></dl>
+      <p class="empty" id="gl-empty" hidden>Eşleşen terim yok.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  var KEY = "yza-atolyesi-v1";
+  var state = { done: {}, ex: {} };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var parsed = JSON.parse(raw); state.done = parsed.done || {}; state.ex = parsed.ex || {}; }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var views = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+
+  function route() {
+    var h = (location.hash || "").slice(1);
+    var name = views.some(function (v) { return v.dataset.view === h; }) ? h : "giris";
+    views.forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    navLinks.forEach(function (a) {
+      if (a.dataset.to === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function renderProgress() {
+    var count = 0;
+    [1, 2, 3, 4].forEach(function (n) {
+      var isDone = !!state.done[n];
+      if (isDone) count++;
+      var label = isDone ? "tamamlandı" : (n === 1 ? "hazır" : "hazırlanıyor");
+      Array.prototype.forEach.call(document.querySelectorAll('.st[data-mod="' + n + '"]'), function (el) {
+        el.textContent = label;
+        el.classList.toggle("done", isDone);
+      });
+    });
+    document.getElementById("prog-text").textContent = count + " / 4 modül tamamlandı";
+    document.getElementById("prog-bar").style.width = (count / 4 * 100) + "%";
+    document.getElementById("cta").textContent = state.done[1] ? "Modül 1'e dön" : "Modül 1'e başla";
+    var btn = document.getElementById("done-btn");
+    btn.textContent = state.done[1] ? "Modül 1 tamamlandı. Geri al" : "Modül 1'i tamamlandı işaretle";
+    btn.classList.toggle("done", !!state.done[1]);
+  }
+
+  document.getElementById("done-btn").addEventListener("click", function () {
+    state.done[1] = !state.done[1];
+    save();
+    renderProgress();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ex]"), function (cb) {
+    cb.checked = !!state.ex[cb.dataset.ex];
+    cb.addEventListener("change", function () { state.ex[cb.dataset.ex] = cb.checked; save(); });
+  });
+
+  /* Token demosu: tek bir basit kural, gerçek tokenizer değil */
+  var tokIn = document.getElementById("tok-in");
+  var tokOut = document.getElementById("tok-out");
+  function splitDemo(text) {
+    var words = text.match(/[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu) || [];
+    var parts = [];
+    words.forEach(function (w) {
+      var chars = Array.from(w);
+      if (chars.length <= 4 || !/[\p{L}\p{N}]/u.test(w)) { parts.push(w); return; }
+      for (var i = 0; i < chars.length; i += 4) parts.push(chars.slice(i, i + 4).join(""));
+    });
+    return parts;
+  }
+  function renderTokens() {
+    var parts = splitDemo(tokIn.value);
+    tokOut.textContent = "";
+    parts.forEach(function (p, i) {
+      var s = document.createElement("span");
+      s.className = "chip" + (i % 2 ? " alt" : "");
+      s.textContent = p;
+      tokOut.appendChild(s);
+    });
+    document.getElementById("tok-count").textContent = parts.length;
+    document.getElementById("tok-chars").textContent = Array.from(tokIn.value).length;
+  }
+  tokIn.addEventListener("input", renderTokens);
+  var presetBox = document.getElementById("tok-presets");
+  ["merhaba dünya", "unbelievable", "Anlayamadıklarımızdan mısınız?", "Yapay zeka"].forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn ghost small"; b.textContent = t;
+    b.addEventListener("click", function () { tokIn.value = t; renderTokens(); });
+    presetBox.appendChild(b);
+  });
+  renderTokens();
+
+  /* Temperature demosu: gerçek softmax hesabı, örnek skorlarla */
+  var cands = [
+    { t: "Ankara", l: 6.0 }, { t: "İstanbul", l: 2.8 }, { t: "İzmir", l: 0.9 },
+    { t: "Bursa", l: 0.2 }, { t: "Konya", l: -0.4 }
+  ];
+  function softmax(T) {
+    var ex = cands.map(function (c) { return Math.exp(c.l / T); });
+    var sum = ex.reduce(function (a, b) { return a + b; }, 0);
+    return ex.map(function (e) { return e / sum; });
+  }
+  function drawBars(box, probs) {
+    if (!box.children.length) {
+      cands.forEach(function (c) {
+        var row = document.createElement("div"); row.className = "brow";
+        var l = document.createElement("span"); l.textContent = c.t;
+        var t = document.createElement("div"); t.className = "t";
+        var f = document.createElement("div"); f.className = "f"; t.appendChild(f);
+        var p = document.createElement("span"); p.className = "p";
+        row.appendChild(l); row.appendChild(t); row.appendChild(p); box.appendChild(row);
+      });
+    }
+    Array.prototype.forEach.call(box.children, function (row, i) {
+      row.querySelector(".f").style.width = (probs[i] * 100) + "%";
+      row.querySelector(".p").textContent = (probs[i] * 100).toFixed(probs[i] < 0.01 ? 1 : 0) + "%";
+    });
+  }
+  var temp = document.getElementById("temp");
+  var tempBars = document.getElementById("temp-bars");
+  var samples = document.getElementById("samples");
+  var history = [];
+  function renderSamples() {
+    samples.textContent = "";
+    history.forEach(function (h, i) {
+      var s = document.createElement("span"); s.className = "chip" + (i % 2 ? " alt" : ""); s.textContent = h; samples.appendChild(s);
+    });
+  }
+  function renderTemp() {
+    var T = parseFloat(temp.value);
+    document.getElementById("temp-val").textContent = T.toFixed(1);
+    drawBars(tempBars, softmax(T));
+  }
+  temp.addEventListener("input", function () { history = []; renderSamples(); renderTemp(); });
+  document.getElementById("sample-btn").addEventListener("click", function () {
+    var probs = softmax(parseFloat(temp.value));
+    var r = Math.random(), acc = 0, pick = cands.length - 1;
+    for (var i = 0; i < probs.length; i++) { acc += probs[i]; if (r <= acc) { pick = i; break; } }
+    history.push(cands[pick].t);
+    if (history.length > 12) history.shift();
+    renderSamples();
+  });
+  renderTemp();
+  drawBars(document.getElementById("static-bars"), softmax(1));
+
+  /* Sözlük */
+  var terms = [
+    ["Token", "Modelin metni işlediği parça. Kelime, kelime parçası, noktalama ya da boşluk olabilir."],
+    ["Context window", "Modelin tek seferde önünde tutabildiği toplam token miktarı: konuşma, belgeler ve talimatlar."],
+    ["LLM", "Büyük dil modeli. Çok büyük metin verisiyle eğitilmiş, metin üreten derin öğrenme modeli."],
+    ["Embedding", "Bir token'ın ya da metnin anlamını temsil eden sayı listesi (vektör)."],
+    ["Kosinüs benzerliği", "İki vektörün birbirine ne kadar yakın olduğunu ölçen yöntem. Anlamsal arama için kullanılır."],
+    ["Attention", "Her token'ın diğer token'lara ne kadar önem vereceğini hesaplayan mekanizma."],
+    ["Transformer", "2017'de tanıtılan, attention'a dayanan ve bugünkü LLM'lerin temelini oluşturan mimari."],
+    ["Parametre", "Modelin eğitimle öğrenilen sayıları. Modelin bilgisi bunlarda saklıdır."],
+    ["Kayıp (loss)", "Modelin tahminlerinin ne kadar yanlış olduğunun ölçüsü. Eğitim bunu azaltmaya çalışır."],
+    ["Gradyan inişi", "Parametreleri kaybı azaltacak yönde küçük adımlarla güncelleyen eğitim yöntemi."],
+    ["Softmax", "Model puanlarını toplamı %100 eden olasılıklara çeviren fonksiyon."],
+    ["Halüsinasyon", "Modelin akıcı ve kendinden emin ama yanlış ya da uydurma bilgi üretmesi."],
+    ["Temperature", "Düşükse tutarlı, yüksekse çeşitli çıktı veren örnekleme ayarı."],
+    ["Top-p", "Seçimi, olasılıkları toplamı belirli bir eşiğe ulaşan en olası token'larla sınırlayan ayar."],
+    ["Ön eğitim", "Modelin büyük metin ve kod verisiyle sıradaki token'ı tahmin ederek öğrendiği ilk ve en pahalı aşama."],
+    ["İnce ayar", "Örnek talimat-yanıt çiftleriyle modelin talimat takip etmesini sağlayan aşama."],
+    ["Hizalama (RLHF)", "Modeli geri bildirimle yararlı, dürüst ve zararsız cevaplara yönlendiren aşama."],
+    ["Akıl yürütme modeli", "Cevap vermeden önce uzun bir iç düşünme süreci yürüten model türü."],
+    ["Bilgi kesim tarihi", "Modelin eğitim verisinin bittiği tarih. Sonrasını arama ya da belge olmadan bilmez."],
+    ["Benchmark", "Modelleri ortak bir test üzerinde karşılaştırma yöntemi."],
+    ["Prompt injection", "Modelin okuduğu içeriğe gizlenmiş talimatlarla modeli yönlendirme saldırısı."]
+  ];
+  var gl = document.getElementById("gl");
+  var glQ = document.getElementById("gl-q");
+  var glEmpty = document.getElementById("gl-empty");
+  function renderGlossary() {
+    var q = glQ.value.trim().toLocaleLowerCase("tr");
+    gl.textContent = "";
+    var shown = 0;
+    terms.forEach(function (t) {
+      if (q && (t[0] + " " + t[1]).toLocaleLowerCase("tr").indexOf(q) === -1) return;
+      var wrap = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = t[0];
+      var dd = document.createElement("dd"); dd.textContent = t[1];
+      wrap.appendChild(dt); wrap.appendChild(dd); gl.appendChild(wrap); shown++;
+    });
+    glEmpty.hidden = shown !== 0;
+  }
+  glQ.addEventListener("input", renderGlossary);
+  renderGlossary();
+
+  /* Modül 1 videosu: altyazı, bölüm atlama, sayfadan çıkınca durdurma */
+  var video = document.getElementById("m1-video");
+  var cues = [[0.7, 4.23, "Yapay zekayı iyi kullanmanın ilk adımı, nasıl çalıştığını anlamak."], [4.63, 12.51, "Bu videoda dört konuya bakacağız: token ve bağlam penceresi, tahmin ve halüsinasyon, eğitim aşamaları ve çıktıyı değiştiren ayarlar."], [14.33, 17.57, "Model metni bizim gibi harf harf ya da kelime kelime okumaz."], [17.97, 20.49, "Metni önce token adı verilen parçalara böler."], [20.49, 25.76, "Bir token; bir kelime, kelimenin bir parçası, bir noktalama işareti ya da bir boşluk olabilir."], [26.16, 28.26, "Sonra her parçayı bir sayıya çevirir."], [28.26, 30.98, "Modelin gerçekte işlediği şey bu sayı dizisidir."], [31.38, 35.55, "Türkçe, ekler yüzünden genellikle İngilizceden daha fazla token harcar."], [35.95, 40.75, "Model harfleri değil parçaları gördüğü için, harf sayma gibi basit işlerde bile hata yapabilir."], [42.57, 48.55, "Context window, yani bağlam penceresi, modelin tek seferde önünde tutabildiği toplam token miktarıdır."], [48.95, 54.59, "Sistem talimatı, mesajların, modelin cevapları ve yüklediğin belgeler bu alanı birlikte paylaşır."], [54.99, 56.75, "Konuşma uzadıkça pencere dolar."], [56.75, 61.25, "Dolduğunda, kullanılan araca göre eski içerik kırpılabilir ya da özetlenebilir."], [61.65, 65.04, "Model bu yüzden baştaki talimatı unutmuş gibi davranabilir."], [65.04, 69.18, "Pencere dolmasa bile, çok uzun metinde bazı ayrıntılar gözden kaçabilir."], [69.58, 72.5, "Pratik kural: konu değiştiğinde yeni bir konuşma başlat."], [74.3, 79.81, "Dil modelinin temel işi şudur: verilen metne bakıp sıradaki token için bir olasılık dağılımı hesaplamak."], [80.21, 84.86, "Örneğin Türkiye'nin başkenti ifadesinden sonra en yüksek olasılık Ankara'ya verilir."], [84.86, 86.41, "Buradaki sayılar temsilidir."], [86.81, 90.27, "Model bir token seçer, metne ekler ve aynı işlemi tekrarlar."], [90.27, 92.46, "Cevap, bu döngüyle parça parça oluşur."], [94.27, 97.38, "Bu mekanizma doğru olanı değil, akla yatkın olanı üretir."], [97.38, 99.9, "Çoğu zaman ikisi aynıdır, ama her zaman değil."], [100.3, 104.93, "Model bazen akıcı ve kendinden emin bir dille yanlış ya da uydurma bilgi yazar."], [104.93, 106.34, "Buna halüsinasyon denir."], [106.74, 112.8, "Risk; az bilinen konularda, güncel olaylarda, kesin sayı ve tarihlerde ve kaynak istendiğinde artar."], [113.2, 116.46, "Modele güncel kaynak vermek riski azaltır, ama sıfırlamaz."], [116.46, 119.11, "Kritik bilgiyi mutlaka bağımsız olarak doğrula."], [120.93, 122.77, "Peki model bunları nasıl öğrenir?"], [122.77, 124.16, "Genel yapı üç aşamalıdır."], [124.56, 125.93, "Birinci aşama ön eğitim."], [125.93, 130.77, "Model çok büyük miktarda metin ve kod üzerinde sıradaki tokeni tahmin etmeyi öğrenir."], [130.77, 132.77, "Sonuçta ortaya ham bir model çıkar."], [133.17, 134.46, "İkinci aşama ince ayar."], [134.46, 139.02, "Örnek talimat ve yanıt çiftleriyle model, talimatları takip etmeye yönlendirilir."], [139.42, 140.67, "Üçüncü aşama hizalama."], [140.67, 146.54, "İnsan ya da yapay zeka geri bildirimiyle model daha yararlı, dürüst ve zararsız cevaplara yönlendirilir."], [146.54, 150.27, "İnsan geri bildirimini kullanan yaygın yöntemlerden biri RLHF'dir."], [150.67, 153.03, "Eğitim verisi belirli bir tarihte biter."], [153.03, 156.26, "Model sonrasını, arama ya da belge verilmedikçe bilmez."], [158.07, 158.97, "Son konu ayarlar."], [158.97, 163.31, "Temperature, olasılık dağılımının ne kadar keskin ya da yayvan olacağını belirler."], [163.71, 167.43, "Düşük değerde model neredeyse her seferinde en olası tokeni seçer."], [167.43, 170.75, "Çıktı daha tutarlı olur, ama doğru olması garanti değildir."], [171.15, 173.64, "Yüksek değerde diğer adayların şansı artar."], [173.64, 176.25, "Çıktı çeşitlenir, hata riski de yükselebilir."], [176.65, 179.18, "Top-p seçimi en olası adaylarla sınırlar."], [179.18, 181.72, "Maksimum çıktı cevabın uzunluk sınırıdır."], [181.72, 185.37, "Sistem talimatı ise modelin rolünü ve kurallarını belirler."], [187.17, 191.79, "Özetle: model metni token olarak görür ve sınırlı bir bağlam penceresinde çalışır."], [192.19, 194.2, "Sıradaki tokeni olasılıkla üretir."], [194.2, 196.32, "Bu yüzden güçlüdür, ama yanılabilir."], [196.72, 201.89, "Davranışını eğitim aşamaları şekillendirir, çıktısını ise verdiğin bağlam ve ayarlar etkiler."], [202.29, 204.75, "Şimdi sayfadaki demoları dene ve alıştırmaları yap."]];
+  if (window.VTTCue && video.addTextTrack) {
+    var track = video.addTextTrack("subtitles", "Türkçe", "tr");
+    cues.forEach(function (c) { track.addCue(new VTTCue(c[0], c[1], c[2])); });
+    track.mode = "showing";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-seek]"), function (b) {
+    b.addEventListener("click", function () {
+      var go = function () { video.currentTime = parseFloat(b.dataset.seek); };
+      if (video.readyState) go(); else video.addEventListener("loadedmetadata", go, { once: true });
+      var p = video.play(); if (p) p.catch(function () {});
+    });
+  });
+  window.addEventListener("hashchange", function () { if (location.hash !== "#modul-1") video.pause(); });
+
+  window.addEventListener("hashchange", route);
+  renderProgress();
+  route();
+})();
+</script>
+
+</body></html>
